@@ -1,0 +1,26 @@
+-	script	GlobalInstanceReset	-1,{
+
+OnInit:
+	// Só pra garantir que o script carregou
+	atcommand "@logmes [GlobalInstanceReset] Script loaded.";
+	end;
+
+// Dispara todo dia às 00:00, horário do servidor
+OnClock1619:
+	// Remove cooldown de todas as instâncias para todos os jogadores
+	instance_resetall;
+
+	// Se quiser destruir todas as instâncias ativas, descomente:
+	//instance_destroyall;
+
+	announce "[Instance System] All instances have been reset for the new day!", bc_all, 0x00FF00;
+
+	end;
+}
+
+ayothaya,202,202,4	script	Server_Time_Debug	909,{
+    mes "Server Time:";
+    mes gettime(3)+":"+gettime(2)+":"+gettime(1);
+    mes "Date: " + gettime(5) + "/" + gettime(4) + "/" + gettime(6);
+    close;
+}
